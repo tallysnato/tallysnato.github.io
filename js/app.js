@@ -183,20 +183,34 @@
     const isVertical = project.format === 'vertical';
     modalShell.classList.toggle('is-vertical', isVertical);
     modalTitle.textContent = project.title;
-    modalBadge.textContent = `${project.ratioLabel} · ${project.tag}`;
-    modalDesc.textContent = project.description;
+    modalBadge.textContent = project.ratioLabel;
+    modalDesc.textContent = `${project.tag} — ${project.description}`;
     modalWhatsappCta.href = buildWhatsappUrl(
       `Olá Tallys! Vi o projeto "${project.title}" no seu portfólio e quero fazer um vídeo nesse estilo.`
     );
 
     modalStage.innerHTML = '';
-    const iframe = document.createElement('iframe');
-    iframe.src = buildEmbedUrl(project);
-    iframe.title = project.title;
-    iframe.allow =
-      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
-    iframe.allowFullscreen = true;
-    modalStage.appendChild(iframe);
+    if (project.platform === 'mp4' && project.videoSrc) {
+      const video = document.createElement('video');
+      video.src = project.videoSrc;
+      video.poster = project.thumbnail || '';
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.setAttribute('controlsList', 'nodownload');
+      video.setAttribute('aria-label', project.title);
+      modalStage.appendChild(video);
+      video.play().catch(() => {});
+    } else {
+      const iframe = document.createElement('iframe');
+      iframe.src = buildEmbedUrl(project);
+      iframe.title = project.title;
+      iframe.allow =
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      modalStage.appendChild(iframe);
+    }
 
     modal.hidden = false;
     document.body.classList.add('modal-open');
@@ -205,6 +219,12 @@
 
   function closeModal() {
     if (!modal || modal.hidden) return;
+    const activeVideo = modalStage.querySelector('video');
+    if (activeVideo) {
+      activeVideo.pause();
+      activeVideo.removeAttribute('src');
+      activeVideo.load();
+    }
     modal.hidden = true;
     modalStage.innerHTML = '';
     document.body.classList.remove('modal-open');
