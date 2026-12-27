@@ -655,11 +655,11 @@ button {
   color: var(--text-soft);
 }
 
-/* Grids Nativos: 9:16, Destaque Dinâmico 16:9 e Vídeos Longos 16:9 */
+/* Grids Nativos: 5 colunas 9:16 no desktop + 2 colunas 16:9 para Vídeos Longos */
 .grid-vertical {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .grid-dynamic-wide {
@@ -1282,12 +1282,19 @@ button {
   margin-inline: auto;
 }
 
-.modal-stage iframe {
+.modal-stage iframe,
+.modal-stage video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
+  display: block;
+}
+
+.modal-stage video {
+  object-fit: contain;
+  background: #000;
 }
 
 .modal-footer {
@@ -1346,7 +1353,7 @@ button {
   }
 
   .grid-vertical {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .grid-horizontal {
@@ -1443,5 +1450,48 @@ button {
   .play-circle {
     width: 44px;
     height: 44px;
+  }
+
+  .video-modal {
+    padding: 10px;
+  }
+
+  .modal-shell {
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: 16px;
+  }
+
+  .modal-shell.is-vertical {
+    width: min(94vw, 390px);
+  }
+
+  .modal-bar {
+    padding: 12px 14px;
+  }
+
+  .modal-title {
+    font-size: 0.95rem;
+  }
+
+  .modal-shell.is-vertical .modal-stage {
+    height: min(62dvh, 540px);
+    width: auto;
+    max-width: 100%;
+  }
+
+  .modal-footer {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .modal-desc {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .modal-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 }
